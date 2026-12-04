@@ -18,7 +18,7 @@ post:
     scripts and middleware performing data access on behalf of a user.
 
     In the process, the token is first verified, but the following caveats are ignored:
-    `service`, `interface`, `api`. This way, it is possible to learn the data access scope
+    `service`, `interface`, `consumer`, `api`. This way, it is possible to learn the data access scope
     of a token that is limited to e.g. Oneclient access on a specific provider. That
     would not be possible using the other Onezone API endpoints, since they are disallowed
     due to the caveats.
@@ -26,9 +26,6 @@ post:
     Remaining caveats, such as `time` or `ip`, are still verified, hence 
     only a client qualified to use the token can learn its data access scope. 
     
-    Optionally, a consumer's identity token can be provided in the body to satisfy possible
-    consumer caveats.
-
     If the token cannot be positively verified, HTTP code 4xx is returned with
     an error describing the reason of failure.
     
@@ -45,7 +42,7 @@ post:
     scripts and middleware performing data access on behalf of a user.
 
     In the process, the token is first verified, but the following caveats are ignored:
-    `service`, `interface`, `api`. This way, it is possible to learn the data access scope
+    `service`, `interface`, `consumer`, `api`. This way, it is possible to learn the data access scope
     of a token that is limited to e.g. Oneclient access on a specific provider. That
     would not be possible using the other Onezone API endpoints, since they are disallowed
     due to the caveats.
@@ -53,9 +50,6 @@ post:
     Remaining caveats, such as `time` or `ip`, are still verified, hence 
     only a client qualified to use the token can learn its data access scope. 
     
-    Optionally, a consumer's identity token can be provided in the body to satisfy possible
-    consumer caveats.
-
     If the token cannot be positively verified, HTTP code 4xx is returned with
     an error describing the reason of failure.
     
@@ -69,7 +63,7 @@ post:
     ```bash
     curl -X POST https://$ZONE_HOST/api/v3/onezone/tokens/infer_access_token_scope \
     -H 'Content-type: application/json' \
-    -d '{"token": "MDAxNmxvY2F00aW9uIHZ2...", "consumerToken": "MDAx0aWNmH8g7SajXXZ8s..."}'
+    -d '{"token": "MDAxNmxvY2F00aW9uIHZ2..."}'
 
     {
       "validUntil": 1700276800,
@@ -173,7 +167,7 @@ post:
   parameters:
     - name: data
       in: body
-      description: The token to be verified and optionally a consumer token.
+      description: The token to be analyzed.
       schema:
         $ref: '#/definitions/InferAccessTokenScopeRequest'
   x-code-samples:
